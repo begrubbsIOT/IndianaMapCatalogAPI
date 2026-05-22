@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>IndianaMap Data Catalog Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="styles.css" rel="stylesheet" />
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+<header class="header">
+  <div class="brand">
+    <img src="IGIO_Logo.png" alt="IndianaMap" />
+    <h1>IndianaMap Data Catalog Viewer</h1>
+  </div>
+  <p class="subtitle">Search, filter, preview, and download datasets from IndianaMap.</p>
+
+  <label class="chk dev-toggle">
+    <input type="checkbox" id="show-rest" />
+    Show REST URLs
+  </label>
+</header>
+
+<section class="controls">
+  <form id="searchForm">
+    <input id="q" name="q" type="search"
+           placeholder="Search datasets (e.g., parcels, imagery, hydrology)" />
+
+    <select id="type">
+      <option value="">All Types</option>
+      <option>Feature Service</option>
+      <option>Map Service</option>
+      <option>Image Service</option>
+      <option>Web Map</option>
+      <option>Table</option>
+    </select>
+
+    <select id="category">
+      <option value="">All Categories</option>
+      <option>Transportation</option>
+      <option>Boundaries</option>
+      <option>Imagery, Basemaps, Earth Cover</option>
+      <option>Geoscientific Info</option>
+      <option>Inland Waters</option>
+      <option>Planning, Cadastre</option>
+      <option>Society</option>
+    </select>
+
+    <!-- <label class="chk">
+      <input id="downloadable" type="checkbox" checked />
+      Downloadable only
+    </label> -->
+
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<section class="results">
+  <div id="count" class="count"></div>
+  <div id="grid" class="grid" aria-live="polite"></div>
+
+  <nav class="pagination">
+    <button id="prev" disabled>Prev</button>
+    <span id="pageLabel">Page 1</span>
+    <button id="next" disabled>Next</button>
+  </nav>
+</section>
+
+<section class="drawer" id="drawer" hidden>
+  <button class="close" id="closeDrawer">×</button>
+
+  <div class="drawer-content">
+    <div class="info-section">
+      <h2 id="drawerTitle">Preview</h2>
+      <div id="meta"></div>
+
+      <h3>API Endpoints</h3>
+      <div id="apiPanel" class="api-panel"></div>
+    </div>
+
+    <div id="map" class="map"></div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <small>Built with the IndianaMap ArcGIS Hub search and downloads APIs.</small>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
